@@ -34,7 +34,7 @@ export const products = [
     {
       "id": "juices-orange",
       "categoryId": "JUICES",
-      "name": "Orangee",
+      "name": "Orange",
       "description": "Fresh squeezed orange juice.",
       "price": 70,
       "image": "/juices/orange.webp",
