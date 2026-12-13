@@ -122,20 +122,21 @@ test('edits one product property without rewriting the surrounding source', () =
   const source = fs.readFileSync(sourcePath, 'utf8');
   const catalog = parseCatalogSource(source);
   const product = catalog.products[0];
+  const updatedName = `${product.name} test`;
   const updated = applyCatalogOperation(
     catalog,
     {
       entity: 'product',
       action: 'update',
       id: product.id,
-      changes: { name: 'Orangee' },
+      changes: { name: updatedName },
     },
     'owner',
   );
   const changedSource = replaceCatalogArray(source, 'products', updated);
 
   assert.match(changedSource, /\/\/ ===== JUICES =====/);
-  assert.match(changedSource, /name: "Orangee"/);
+  assert.ok(changedSource.includes(`name: ${JSON.stringify(updatedName)}`));
   assert.equal(changedSource.split('\n').length, source.split('\n').length);
   assert.ok(Math.abs(changedSource.length - source.length) < 10);
 });
