@@ -39,7 +39,7 @@ export const products: Product[] = [
     categoryId: 'JUICES',
     name: "Orange",
     description: 'Fresh squeezed orange juice.',
-    price: 70,
+    price: 75,
     image: '/juices/orange.webp',
     calories: 135,
     prepTime: 10,
