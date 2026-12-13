@@ -928,64 +928,90 @@ export const products: Product[] = [
     categoryId: 'COOKIES',
     name: 'Original Cookie',
     description: 'Classic cookies with chocolate chips.',
-    price: 25,
+    price: 60,
     image: '/cookies/original.webp',
+        calories: 0,
+
   },
   {
     id: 'cookies-triple-chocolate',
     categoryId: 'COOKIES',
     name: 'Triple Chocolate Cookie',
     description: 'Cookie with three kinds of chocolate.',
-    price: 25,
+    price: 60,
     image: '/cookies/triple-chocolate.webp',
+        calories: 0,
+
   },
   {
     id: 'cookies-coffee',
     categoryId: 'COOKIES',
     name: 'Coffee Cookie',
     description: 'Coffee-flavored cookie.',
-    price: 25,
+    price: 70,
     image: '/cookies/coffe.webp',
+        calories: 0,
+
   },
   {
     id: 'cookies-kunafa-pistachio',
     categoryId: 'COOKIES',
     name: 'Kunafa Pistachio',
     description: 'Kunafa and pistachio cookie.',
-    price: 25,
+    price: 80,
     image: '/cookies/kunafapistachio.webp',
+        calories: 0,
+
   },
   {
     id: 'cookies-lotus',
     categoryId: 'COOKIES',
     name: 'Lotus Cookie',
     description: 'Lotus-flavored cookie.',
-    price: 25,
+    price: 85,
     image: '/cookies/lotus.webp',
+        calories: 0,
+
   },
   {
     id: 'cookies-pecan',
     categoryId: 'COOKIES',
     name: 'Pecan Cookie',
     description: 'Pecan cookie.',
-    price: 25,
+    price: 70,
     image: '/cookies/pecan.webp',
+        calories: 0,
+
   },
   {
     id: 'cookies-pistachio',
     categoryId: 'COOKIES',
     name: 'Pistachio Cookie',
     description: 'Pistachio cookie.',
-    price: 25,
+    price: 75,
     image: '/cookies/pistachio.webp',
+        calories: 0,
+
   },
   {
     id: 'cookies-red-velvet',
     categoryId: 'COOKIES',
     name: 'Red Velvet Cookie',
     description: 'Red velvet cookie.',
-    price: 25,
+    price: 60,
     image: '/cookies/red velvet.webp',
+        calories: 0,
+
+  },
+    {
+    id: 'cookies-Healthy',
+    categoryId: 'COOKIES',
+    name: 'Healthy Cookie',
+    description: 'Healthy cookie.',
+    price: 85,
+    image: '/cookies/healthy.webp',
+        calories:  345,
+
   },
 
 
