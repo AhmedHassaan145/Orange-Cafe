@@ -1,0 +1,205 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 36 33% 98%;
+    --foreground: 24 20% 12%;
+    --card: 0 0% 100%;
+    --card-foreground: 24 20% 12%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 24 20% 12%;
+    --primary: 30.3 83.5% 49.8%;
+    --primary-foreground: 24 20% 12%;
+    --secondary: 36 25% 92%;
+    --secondary-foreground: 24 20% 20%;
+    --muted: 36 20% 94%;
+    --muted-foreground: 28 12% 42%;
+    --accent: 30.3 83.5% 49.8%;
+    --accent-foreground: 24 20% 12%;
+    --destructive: 0 72% 50%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 36 18% 86%;
+    --input: 36 18% 86%;
+    --ring: 30.3 83.5% 49.8%;
+    --success: 142 45% 38%;
+    --success-foreground: 0 0% 100%;
+    --warning: 38 80% 50%;
+    --warning-foreground: 24 20% 12%;
+    --chart-1: 30.3 83.5% 49.8%;
+    --chart-2: 30.3 83.5% 49.8%;
+    --chart-3: 142 45% 38%;
+    --chart-4: 38 80% 50%;
+    --chart-5: 24 20% 30%;
+    --radius: 0.75rem;
+  }
+  .dark {
+    --background: 24 14% 10%;
+    --foreground: 36 25% 92%;
+    --card: 24 14% 13%;
+    --card-foreground: 36 25% 92%;
+    --popover: 24 14% 13%;
+    --popover-foreground: 36 25% 92%;
+    --primary: 30.3 83.5% 49.8%;
+    --primary-foreground: 24 20% 12%;
+    --secondary: 24 10% 20%;
+    --secondary-foreground: 36 25% 92%;
+    --muted: 24 10% 18%;
+    --muted-foreground: 36 12% 65%;
+    --accent: 30.3 83.5% 49.8%;
+    --accent-foreground: 24 20% 12%;
+    --destructive: 0 62% 45%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 24 10% 22%;
+    --input: 24 10% 22%;
+    --ring: 30.3 83.5% 49.8%;
+    --success: 142 40% 45%;
+    --success-foreground: 0 0% 100%;
+    --warning: 38 75% 55%;
+    --warning-foreground: 24 14% 10%;
+    --chart-1: 30.3 83.5% 49.8%;
+    --chart-2: 30.3 83.5% 49.8%;
+    --chart-3: 142 40% 45%;
+    --chart-4: 38 75% 55%;
+    --chart-5: 36 25% 80%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "ss01", "cv01";
+  }
+  html[lang="ar"] body,
+  html[lang="ar"] .font-display {
+    font-family: Tahoma, Arial, sans-serif;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .animate-in-fade {
+    animation: fade-in 0.5s ease-out both;
+  }
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  .animate-slide-in {
+    animation: slide-in 0.3s cubic-bezier(0.32, 0.72, 0, 1) both;
+  }
+  .cafe-loader-draw,
+  .cafe-loader-rays path {
+    animation: cafe-logo-draw 1s ease-in-out infinite;
+    stroke-dasharray: var(--dash-length);
+    stroke-dashoffset: var(--dash-length);
+  }
+  .cafe-loader-leaves {
+    --dash-length: 100;
+  }
+  .cafe-loader-fruit {
+    --dash-length: 126;
+    animation-delay: 0.15s;
+  }
+  .cafe-loader-rays path {
+    --dash-length: 16;
+    animation-delay: 0.3s;
+  }
+  .cafe-loader-center {
+    animation: cafe-logo-pulse 1.8s ease-in-out infinite;
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  .cafe-loader-overlay {
+    background: hsl(var(--background));
+    display: grid;
+    inset: 0;
+    place-items: center;
+    position: fixed;
+    z-index: 100;
+    transition:
+      opacity 160ms ease-out,
+      visibility 160ms ease-out;
+  }
+  .cafe-loader-overlay .cafe-loader-draw,
+  .cafe-loader-overlay .cafe-loader-rays path,
+  .cafe-loader-overlay .cafe-loader-center {
+    animation: none;
+  }
+  .cafe-loader-overlay-animating .cafe-loader-draw,
+  .cafe-loader-overlay-animating .cafe-loader-rays path {
+    animation: cafe-logo-draw 1s ease-in-out 1 both;
+  }
+  .cafe-loader-overlay-animating .cafe-loader-fruit {
+    animation-delay: 0.15s;
+  }
+  .cafe-loader-overlay-animating .cafe-loader-rays path {
+    animation-delay: 0.3s;
+  }
+  .cafe-loader-overlay-animating .cafe-loader-center {
+    animation: cafe-logo-pulse 1.8s ease-in-out infinite;
+  }
+  .cafe-loader-overlay-hidden {
+    opacity: 0;
+    pointer-events: none;
+    visibility: hidden;
+  }
+  .cafe-loader-overlay-hidden .cafe-loader-draw,
+  .cafe-loader-overlay-hidden .cafe-loader-rays path,
+  .cafe-loader-overlay-hidden .cafe-loader-center {
+    animation-play-state: paused;
+  }
+  @keyframes slide-in {
+    from {
+      transform: translateX(100%);
+    }
+    to {
+      transform: translateX(0);
+    }
+  }
+  @keyframes cafe-logo-draw {
+    0% {
+      stroke-dashoffset: var(--dash-length);
+    }
+    58%,
+    100% {
+      stroke-dashoffset: 0;
+    }
+  }
+  @keyframes cafe-logo-pulse {
+    0%,
+    100% {
+      opacity: 0.4;
+      transform: scale(0.7);
+    }
+    58% {
+      opacity: 1;
+      transform: scale(1.15);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .cafe-loader-draw,
+    .cafe-loader-rays path,
+    .cafe-loader-center {
+      animation: none;
+      opacity: 1;
+      stroke-dashoffset: 0;
+      transform: none;
+    }
+    .cafe-loader-overlay {
+      transition-duration: 0.01ms;
+    }
+  }
+}

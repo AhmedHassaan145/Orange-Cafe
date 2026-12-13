@@ -1,0 +1,8 @@
+<section className="relative overflow-hidden border-b border-border bg-background">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="https://images.pexels.com/photos/302899/pexels-photo-302899.jpeg"
+            alt=""
+            className="absolute inset-0 h-full w-full object-cover opacity-50"
+          />
+          <div className="absolute inset-0 bg-gradient-to-b from-background/55 via-background/50 to-background/75" />
