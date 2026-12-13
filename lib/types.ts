@@ -1,18 +1,22 @@
 export type Category = {
   id: string;
   name: string;
+  nameAr?: string;
 };
 
 export type Product = {
   id: string;
   categoryId: string;
   name: string;
+  nameAr?: string;
   description: string;
+  descriptionAr?: string;
   price: number;
   image: string;
   calories?: number | null;
   prepTime?: number;
   details?: string;
+  detailsAr?: string;
 };
 
 export type CartItem = {

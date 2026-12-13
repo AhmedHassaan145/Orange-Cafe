@@ -397,8 +397,11 @@ export function getCategoryText(
   language: Language,
   id: string,
   englishName: string,
+  arabicName?: string,
 ) {
-  return language === 'ar' ? categoryArabic[id] ?? englishName : englishName;
+  return language === 'ar'
+    ? arabicName ?? categoryArabic[id] ?? englishName
+    : englishName;
 }
 
 export function getProductText(product: Product, language: Language): Product {
@@ -408,11 +411,15 @@ export function getProductText(product: Product, language: Language): Product {
 
   return {
     ...product,
-    name: productNameArabic[product.name] ?? product.name,
+    name: product.nameAr ?? productNameArabic[product.name] ?? product.name,
     description:
-      productDescriptionArabic[product.description] ?? product.description,
+      product.descriptionAr ??
+      productDescriptionArabic[product.description] ??
+      product.description,
     details: product.details
-      ? productDetailsArabic[product.details] ?? product.details
+      ? product.detailsAr ??
+        productDetailsArabic[product.details] ??
+        product.details
       : product.details,
   };
 }

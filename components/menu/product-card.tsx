@@ -14,7 +14,7 @@ export function ProductCard({ product }: { product: Product }) {
   const localizedProduct = getProductText(product, language);
   const category = categories.find((c) => c.id === product.categoryId);
   const categoryName = category
-    ? getCategoryText(language, category.id, category.name)
+    ? getCategoryText(language, category.id, category.name, category.nameAr)
     : undefined;
 
   return (

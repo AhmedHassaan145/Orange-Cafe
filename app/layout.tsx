@@ -1,5 +1,5 @@
 import './globals.css';
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import { Inter, Playfair_Display } from 'next/font/google';
 import { CafeLogoLoaderOverlay } from '@/components/ui/cafe-logo-loader-overlay';
 import { LanguageProvider } from '@/components/language-provider';
@@ -12,10 +12,6 @@ const playfair = Playfair_Display({
 });
 
 export const metadata: Metadata = {
-  viewport: {
-    width: 'device-width',
-    initialScale: 1,
-  },
   title: 'ORANGE CAFÉ',
   description:
     'Order your favorite coffee, cold brew, tea, and pastries for pickup or delivery.',
@@ -28,6 +24,11 @@ export const metadata: Metadata = {
     description:
       'Order your favorite coffee, cold brew, tea, and pastries for pickup or delivery.',
   },
+};
+
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
 };
 
 export default function RootLayout({

@@ -35,7 +35,12 @@ export function MenuBrowser() {
     { id: 'all', name: t('all') },
     ...categories.map((category) => ({
       ...category,
-      name: getCategoryText(language, category.id, category.name),
+      name: getCategoryText(
+        language,
+        category.id,
+        category.name,
+        category.nameAr,
+      ),
     })),
   ];
   const limitAllProducts = activeSlug === 'all' && !query.trim();

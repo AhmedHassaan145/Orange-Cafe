@@ -11,6 +11,8 @@ export function CafeLogoLoaderOverlay() {
 
   useEffect(() => {
     const handleDocumentReady = () => setIsDocumentReady(true);
+    let timeout: number | undefined;
+    let animationFrame: number | undefined;
 
     if (document.readyState === 'loading') {
       document.addEventListener('DOMContentLoaded', handleDocumentReady, {
@@ -21,12 +23,18 @@ export function CafeLogoLoaderOverlay() {
     }
 
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      setIsLogoDrawn(true);
+      timeout = window.setTimeout(() => setIsLogoDrawn(true), 0);
     } else {
-      setIsDrawing(true);
+      animationFrame = window.requestAnimationFrame(() => setIsDrawing(true));
     }
 
     return () => {
+      if (timeout !== undefined) {
+        window.clearTimeout(timeout);
+      }
+      if (animationFrame !== undefined) {
+        window.cancelAnimationFrame(animationFrame);
+      }
       document.removeEventListener('DOMContentLoaded', handleDocumentReady);
     };
   }, []);
