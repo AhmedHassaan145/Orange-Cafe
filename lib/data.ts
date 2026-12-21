@@ -916,7 +916,7 @@ export const products: Product[] = [
     categoryId: 'SOFT DRINK',
     name: 'Ice Cup',
     description: 'A cup of ice.',
-    price: 10,
+    price: 15,
     image: '/soft-drinks/icecup.webp',
     calories: 0,
     prepTime: 10,
